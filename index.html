@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>ОБРАТНЫЙ_ОТСЧЕТ_2026</title>
+    <style>
+        /* Стилизация под ЭЛТ-монитор 80-х */
+        body {
+            background-color: #000d00;
+            color: #00ff41; 
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-shadow: 0 0 8px #00ff41;
+        }
+
+        /* Эффект мерцания и полос развертки */
+        body::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+            z-index: 10;
+            background-size: 100% 3px, 3px 100%;
+            pointer-events: none;
+        }
+
+        /* Зеленый квадрат (контейнер) */
+        .terminal-box {
+            border: 4px solid #00ff41;
+            padding: 50px;
+            background-color: rgba(0, 20, 0, 0.9);
+            box-shadow: 0 0 20px #00ff41, inset 0 0 15px #00ff41;
+            text-align: center;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            margin-top: 0;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #00ff41;
+            padding-bottom: 10px;
+        }
+
+        #timer {
+            font-size: 4rem;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .info {
+            font-size: 0.9rem;
+            margin-top: 20px;
+            letter-spacing: 1px;
+        }
+
+        /* Мигающий курсор */
+        .cursor {
+            display: inline-block;
+            width: 12px;
+            height: 20px;
+            background-color: #00ff41;
+            animation: blink 0.8s step-end infinite;
+            vertical-align: baseline;
+            margin-left: 5px;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* Легкое дрожание экрана */
+        @keyframes jitter {
+            0% { transform: translate(0,0); }
+            10% { transform: translate(-1px, -1px); }
+            20% { transform: translate(1px, 1px); }
+            100% { transform: translate(0,0); }
+        }
+        .terminal-box {
+            animation: jitter 0.2s infinite;
+            animation-play-state: paused; /* Включить при желании */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="terminal-box">
+        <h1>СИСТЕМА ОТСЧЕТА ВРЕМЕНИ</h1>
+        
+        <div id="timer">000:00:00:00</div>
+        
+        <div class="info">ЦЕЛЬ: 20 ИЮНЯ 2026 Г.</div>
+        <div class="info">СТАТУС: ВЫПОЛНЕНИЕ ПРЯМОГО ДОСТУПА...<span class="cursor"></span></div>
+    </div>
+
+    <script>
+        function updateTimer() {
+            // Установка целевой даты
+            const targetDate = new Date("June 20, 2026 00:00:00").getTime();
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance < 0) {
+                document.getElementById("timer").innerHTML = "ВРЕМЯ ИСТЕКЛО";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Форматирование: ДНИ:ЧАСЫ:МИНУТЫ:СЕКУНДЫ
+            const d = days.toString().padStart(3, '0');
+            const h = hours.toString().padStart(2, '0');
+            const m = minutes.toString().padStart(2, '0');
+            const s = seconds.toString().padStart(2, '0');
+
+            document.getElementById("timer").innerHTML = `${d}:${h}:${m}:${s}`;
+        }
+
+        // Обновление каждую секунду
+        setInterval(updateTimer, 1000);
+        updateTimer();
+    </script>
+</body>
+</html>
